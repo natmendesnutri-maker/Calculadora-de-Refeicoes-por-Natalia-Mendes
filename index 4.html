@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora de Refeições por Natalia Mendes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {font-family:Arial;background:linear-gradient(135deg,#eef2ff,#f8fafc);display:flex;justify-content:center;align-items:center;height:100vh;margin:0;}
+.card {background:white;padding:35px;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,0.1);max-width:460px;width:95%;}
+h1 {font-size:22px;text-align:center;margin-bottom:5px;}
+.subtitle {text-align:center;color:#666;font-size:13px;margin-bottom:20px;}
+label {font-weight:600;display:block;margin-top:18px;}
+input,select {width:100%;padding:12px;margin-top:6px;border-radius:8px;border:1px solid #ddd;font-size:16px;}
+button {margin-top:22px;width:100%;padding:14px;border:none;background:#4f46e5;color:white;font-size:16px;border-radius:10px;cursor:pointer;font-weight:600;}
+.result {margin-top:22px;padding:18px;background:#f1f5ff;border-radius:10px;text-align:center;font-size:18px;}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Calculadora de Refeições</h1>
+<div class="subtitle">por Natalia Mendes</div>
+
+<label>Buscar alimento</label>
+<input id="search" placeholder="Digite para buscar..." oninput="filterFoods()">
+
+<label>Alimento</label>
+<select id="food"></select>
+
+<label>Peso cozido (g)</label>
+<input type="number" id="cooked" placeholder="Digite o peso em gramas">
+
+<button onclick="calc()">Calcular peso cru</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+const foods = {"Frango peito": 0.75, "Frango coxa": 0.72, "Frango sobrecoxa": 0.72, "Carne bovina magra": 0.7, "Carne moída": 0.7, "Carne suína": 0.72, "Tilápia": 0.8, "Salmão": 0.78, "Atum": 0.78, "Peixe branco": 0.8, "Camarão": 0.8, "Arroz branco": 3.0, "Arroz integral": 2.7, "Macarrão": 2.5, "Macarrão integral": 2.4, "Feijão preto": 2.3, "Feijão carioca": 2.2, "Lentilha": 2.2, "Grão-de-bico": 2.1, "Batata inglesa": 0.85, "Batata doce": 0.88, "Mandioca": 0.9, "Inhame": 0.9, "Quinoa": 2.7, "Cuscuz": 2.0, "Milho": 1.6, "Aveia": 2.0, "Brócolis": 0.9, "Couve-flor": 0.9, "Cenoura": 0.92, "Abobrinha": 0.93, "Berinjela": 0.9, "Tomate": 0.95, "Cebola": 0.9, "Espinafre": 0.85, "Couve": 0.85, "Alface": 0.95, "Repolho": 0.9, "Abóbora": 0.9, "Pepino": 0.97, "Beterraba": 0.9, "Vagem": 0.9, "Banana": 0.98, "Maçã": 0.98, "Pera": 0.98, "Manga": 0.97, "Mamão": 0.97, "Abacaxi": 0.96, "Melancia": 0.97, "Morango": 0.97, "Uva": 0.98, "Kiwi": 0.97, "Laranja": 0.96, "Tangerina": 0.96, "Abacate": 0.98, "Amendoim": 1.0, "Castanha de caju": 1.0, "Amêndoa": 1.0, "Nozes": 1.0, "Pistache": 1.0, "Tofu": 0.95, "Tempeh": 0.95, "Frango peito cozido": 0.75, "Frango coxa cozido": 0.72, "Frango sobrecoxa cozido": 0.72, "Carne bovina magra cozido": 0.7, "Carne moída cozido": 0.7, "Carne suína cozido": 0.72, "Tilápia cozido": 0.8, "Salmão cozido": 0.78, "Atum cozido": 0.78, "Peixe branco cozido": 0.8, "Camarão cozido": 0.8, "Arroz branco cozido": 3.0, "Arroz integral cozido": 2.7, "Macarrão cozido": 2.5, "Macarrão integral cozido": 2.4, "Feijão preto cozido": 2.3, "Feijão carioca cozido": 2.2, "Lentilha cozido": 2.2, "Grão-de-bico cozido": 2.1, "Batata inglesa cozido": 0.85, "Batata doce cozido": 0.88, "Mandioca cozido": 0.9, "Inhame cozido": 0.9, "Quinoa cozido": 2.7, "Cuscuz cozido": 2.0, "Milho cozido": 1.6, "Aveia cozido": 2.0, "Brócolis cozido": 0.9, "Couve-flor cozido": 0.9, "Cenoura cozido": 0.92, "Abobrinha cozido": 0.93, "Berinjela cozido": 0.9, "Tomate cozido": 0.95, "Cebola cozido": 0.9, "Espinafre cozido": 0.85, "Couve cozido": 0.85, "Alface cozido": 0.95, "Repolho cozido": 0.9, "Abóbora cozido": 0.9, "Pepino cozido": 0.97, "Beterraba cozido": 0.9, "Vagem cozido": 0.9, "Banana cozido": 0.98, "Maçã cozido": 0.98, "Pera cozido": 0.98, "Manga cozido": 0.97, "Mamão cozido": 0.97, "Abacaxi cozido": 0.96, "Melancia cozido": 0.97, "Morango cozido": 0.97, "Uva cozido": 0.98, "Kiwi cozido": 0.97, "Laranja cozido": 0.96, "Tangerina cozido": 0.96, "Abacate cozido": 0.98, "Amendoim cozido": 1.0, "Castanha de caju cozido": 1.0, "Amêndoa cozido": 1.0, "Nozes cozido": 1.0, "Pistache cozido": 1.0, "Tofu cozido": 0.95, "Tempeh cozido": 0.95, "Frango peito grelhado": 0.75, "Frango coxa grelhado": 0.72, "Frango sobrecoxa grelhado": 0.72, "Carne bovina magra grelhado": 0.7, "Carne moída grelhado": 0.7, "Carne suína grelhado": 0.72, "Tilápia grelhado": 0.8, "Salmão grelhado": 0.78, "Atum grelhado": 0.78, "Peixe branco grelhado": 0.8, "Camarão grelhado": 0.8, "Arroz branco grelhado": 3.0, "Arroz integral grelhado": 2.7, "Macarrão grelhado": 2.5, "Macarrão integral grelhado": 2.4, "Feijão preto grelhado": 2.3, "Feijão carioca grelhado": 2.2, "Lentilha grelhado": 2.2, "Grão-de-bico grelhado": 2.1, "Batata inglesa grelhado": 0.85, "Batata doce grelhado": 0.88, "Mandioca grelhado": 0.9, "Inhame grelhado": 0.9, "Quinoa grelhado": 2.7, "Cuscuz grelhado": 2.0, "Milho grelhado": 1.6, "Aveia grelhado": 2.0, "Brócolis grelhado": 0.9, "Couve-flor grelhado": 0.9, "Cenoura grelhado": 0.92, "Abobrinha grelhado": 0.93, "Berinjela grelhado": 0.9, "Tomate grelhado": 0.95, "Cebola grelhado": 0.9, "Espinafre grelhado": 0.85, "Couve grelhado": 0.85, "Alface grelhado": 0.95, "Repolho grelhado": 0.9, "Abóbora grelhado": 0.9, "Pepino grelhado": 0.97, "Beterraba grelhado": 0.9, "Vagem grelhado": 0.9, "Banana grelhado": 0.98, "Maçã grelhado": 0.98, "Pera grelhado": 0.98, "Manga grelhado": 0.97, "Mamão grelhado": 0.97, "Abacaxi grelhado": 0.96, "Melancia grelhado": 0.97, "Morango grelhado": 0.97, "Uva grelhado": 0.98, "Kiwi grelhado": 0.97, "Laranja grelhado": 0.96, "Tangerina grelhado": 0.96, "Abacate grelhado": 0.98, "Amendoim grelhado": 1.0, "Castanha de caju grelhado": 1.0, "Amêndoa grelhado": 1.0, "Nozes grelhado": 1.0, "Pistache grelhado": 1.0, "Tofu grelhado": 0.95, "Tempeh grelhado": 0.95, "Frango peito assado": 0.75, "Frango coxa assado": 0.72, "Frango sobrecoxa assado": 0.72, "Carne bovina magra assado": 0.7, "Carne moída assado": 0.7, "Carne suína assado": 0.72, "Tilápia assado": 0.8, "Salmão assado": 0.78, "Atum assado": 0.78, "Peixe branco assado": 0.8, "Camarão assado": 0.8, "Arroz branco assado": 3.0, "Arroz integral assado": 2.7, "Macarrão assado": 2.5, "Macarrão integral assado": 2.4, "Feijão preto assado": 2.3, "Feijão carioca assado": 2.2, "Lentilha assado": 2.2, "Grão-de-bico assado": 2.1, "Batata inglesa assado": 0.85, "Batata doce assado": 0.88, "Mandioca assado": 0.9, "Inhame assado": 0.9, "Quinoa assado": 2.7, "Cuscuz assado": 2.0, "Milho assado": 1.6, "Aveia assado": 2.0, "Brócolis assado": 0.9, "Couve-flor assado": 0.9, "Cenoura assado": 0.92, "Abobrinha assado": 0.93, "Berinjela assado": 0.9, "Tomate assado": 0.95, "Cebola assado": 0.9, "Espinafre assado": 0.85, "Couve assado": 0.85, "Alface assado": 0.95, "Repolho assado": 0.9, "Abóbora assado": 0.9, "Pepino assado": 0.97, "Beterraba assado": 0.9, "Vagem assado": 0.9, "Banana assado": 0.98, "Maçã assado": 0.98, "Pera assado": 0.98, "Manga assado": 0.97, "Mamão assado": 0.97, "Abacaxi assado": 0.96, "Melancia assado": 0.97, "Morango assado": 0.97, "Uva assado": 0.98, "Kiwi assado": 0.97, "Laranja assado": 0.96, "Tangerina assado": 0.96, "Abacate assado": 0.98, "Amendoim assado": 1.0, "Castanha de caju assado": 1.0, "Amêndoa assado": 1.0, "Nozes assado": 1.0, "Pistache assado": 1.0, "Tofu assado": 0.95, "Tempeh assado": 0.95, "Frango peito refogado": 0.75, "Frango coxa refogado": 0.72, "Frango sobrecoxa refogado": 0.72, "Carne bovina magra refogado": 0.7, "Carne moída refogado": 0.7, "Carne suína refogado": 0.72, "Tilápia refogado": 0.8, "Salmão refogado": 0.78, "Atum refogado": 0.78, "Peixe branco refogado": 0.8, "Camarão refogado": 0.8, "Arroz branco refogado": 3.0, "Arroz integral refogado": 2.7, "Macarrão refogado": 2.5, "Macarrão integral refogado": 2.4, "Feijão preto refogado": 2.3, "Feijão carioca refogado": 2.2, "Lentilha refogado": 2.2, "Grão-de-bico refogado": 2.1, "Batata inglesa refogado": 0.85, "Batata doce refogado": 0.88, "Mandioca refogado": 0.9, "Inhame refogado": 0.9, "Quinoa refogado": 2.7, "Cuscuz refogado": 2.0, "Milho refogado": 1.6, "Aveia refogado": 2.0, "Brócolis refogado": 0.9, "Couve-flor refogado": 0.9, "Cenoura refogado": 0.92, "Abobrinha refogado": 0.93, "Berinjela refogado": 0.9, "Tomate refogado": 0.95, "Cebola refogado": 0.9, "Espinafre refogado": 0.85, "Couve refogado": 0.85, "Alface refogado": 0.95, "Repolho refogado": 0.9, "Abóbora refogado": 0.9, "Pepino refogado": 0.97, "Beterraba refogado": 0.9, "Vagem refogado": 0.9, "Banana refogado": 0.98, "Maçã refogado": 0.98, "Pera refogado": 0.98, "Manga refogado": 0.97, "Mamão refogado": 0.97, "Abacaxi refogado": 0.96, "Melancia refogado": 0.97, "Morango refogado": 0.97, "Uva refogado": 0.98, "Kiwi refogado": 0.97, "Laranja refogado": 0.96, "Tangerina refogado": 0.96, "Abacate refogado": 0.98, "Amendoim refogado": 1.0, "Castanha de caju refogado": 1.0, "Amêndoa refogado": 1.0, "Nozes refogado": 1.0, "Pistache refogado": 1.0, "Tofu refogado": 0.95, "Tempeh refogado": 0.95};
+let foodNames = Object.keys(foods);
+const select = document.getElementById("food");
+
+function populate(list){
+select.innerHTML="";
+list.forEach(f=>{
+let o=document.createElement("option");
+o.value=f;
+o.textContent=f;
+select.appendChild(o);
+});
+}
+
+populate(foodNames);
+
+function filterFoods(){
+let q=document.getElementById("search").value.toLowerCase();
+let filtered=foodNames.filter(f=>f.toLowerCase().includes(q));
+populate(filtered);
+}
+
+function calc(){
+let food = select.value;
+let cooked = parseFloat(document.getElementById("cooked").value);
+if(!cooked) return;
+let factor = foods[food];
+let raw = cooked / factor;
+document.getElementById("result").innerHTML =
+"Para obter <b>"+cooked+" g</b> de "+food+" cozido, use aproximadamente:<br><br><b>"+raw.toFixed(1)+" g</b> cru.";
+}
+</script>
+</body>
+</html>
